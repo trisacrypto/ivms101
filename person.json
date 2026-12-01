@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.intervasp.org/schemas/person",
+  "title": "Person",
+  "description": "An account holder that may act as participating party in a travel rule transaction.",
+  "$comment": "Subject to LegalPerson constraints C1, C2, C3, C6, and C8 or NaturalPerson constraints C3, C4, C5, C7, C8, C9, C10, and C11",
+  "type": "object",
+  "properties": {
+    "naturalPerson": {
+      "$ref": "https://www.intervasp.org/schemas/naturalPerson"
+    },
+    "legalPerson": {
+      "$ref": "https://www.intervasp.org/schemas/legalPerson"
+    },
+    "accountNumber": {
+      "description": "Identifier of an account that is used to process the transaction. The value for this element is case-sensitive.",
+      "type": "array",
+      "items": {
+        "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max512Text"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    }
+  },
+  "oneOf": [
+    {"required": ["naturalPerson"]},
+    {"required": ["legalPerson"]}
+  ]
+}

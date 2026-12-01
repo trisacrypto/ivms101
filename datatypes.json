@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.intervasp.org/schemas/datatypes",
+  "title": "Datatypes",
+  "description": "Datatypes defined in Section 5.3 of the IVMS 101.2023 Specification.",
+  "$defs": {
+    "Max100Text": {
+      "type": "string",
+      "description": "A character string that is restricted to a maximum length of 100 characters, limited to Latin characters and numbers.",
+      "pattern": "^[ -~]{1,100}$"
+    },
+    "LocalMax100Text": {
+      "type": "string",
+      "description": "A character string that is restricted to a maximum length of 100 characters.",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "Max50Text": {
+      "type": "string",
+      "description": "A character string that is restricted to a maximum length of 50 characters, limited to Latin characters and numbers.",
+      "pattern": "^[ -~]{1,50}$"
+    },
+    "Max70Text": {
+      "type": "string",
+      "description": "A character string that is restricted to a maximum length of 70 characters, limited to Latin characters and numbers.",
+      "pattern": "^[ -~]{1,70}$"
+    },
+    "Max35Text": {
+      "type": "string",
+      "description": "A character string that is restricted to a maximum length of 35 characters, limited to Latin characters and numbers.",
+      "pattern": "^[ -~]{1,35}$"
+    },
+    "Max16Text": {
+      "type": "string",
+      "description": "A character string that is restricted to a maximum length of 16 characters, limited to Latin characters and numbers.",
+      "pattern": "^[ -~]{1,16}$"
+    },
+    "Max512Text": {
+      "type": "string",
+      "description": "A character string that is restricted to a maximum length of 512 characters, limited to Latin characters and numbers.",
+      "pattern": "^[ -~]{1,512}$"
+    },
+    "LEIText": {
+      "type": "string",
+      "description": "A 20-character, alpha-numeric code.",
+      "$comment": "A valid Legal Entity Identifier (LEI) is a unique, 20-character alphanumeric code with a correct checkdigit (ISO 17442) and an ACTIVE or current renewal status in the Global LEI Index.",
+      "pattern": "^[0-9A-Z]{18}[0-9]{2}$"
+    },
+    "NaturalPersonNameTypeCode": {
+      "type": "string",
+      "description": "A single value corresponding to the nature of name being adopted.",
+      "oneOf": [
+        {"const": "ALIA", "description": "Alias name: A name other than the legal name by which a natural person is also known."},
+        {"const": "BIRT", "description": "Name at birth: The name given to a natural person at birth."},
+        {"const": "MAID", "description": "Maiden name: The original name of a natural person who has changed their name after marriage."},
+        {"const": "LEGL", "description": "Legal name: The name that identifies a natural person for legal, official or administrative purposes."},
+        {"const": "MISC", "description": "Unspecified: A name by which a natural person may be known but which cannot otherwise be categorized or the category of which the sender is unable to determine."}
+      ]
+    },
+    "LegalPersonNameTypeCode": {
+      "type": "string",
+      "description": "A single value corresponding to the nature of name being specified for the legal person.",
+      "oneOf": [
+        {"const": "LEGL", "description": "Legal name: Official name under which an organisation is registered."},
+        {"const": "SHRT", "description": "Short name: Specifies the short name of the organisation."},
+        {"const": "TRAD", "description": "Trading name: Name used by a business for commercial purposes, although its registered legal name, used for contracts and other formal situations, may be another."}
+      ]
+    },
+    "Date": {
+      "type": "string",
+      "description": "A point in time, represented as a day within the calendar year. Compliant with ISO 8601 (YYYY-MM-DD).",
+      "pattern": "^([0-9]{4})-([0-9]{2})-([0-9]{2})$"
+    },
+    "AddressTypeCode": {
+      "type": "string",
+      "description": "Identifies the nature of the address.",
+      "oneOf": [
+        {"const": "HOME", "description": "Residential: Address is the home address."},
+        {"const": "BIZZ", "description": "Business: Address is the business address."},
+        {"const": "GEOG", "description": "Geographic: Address is the unspecified physical (geographical) address suitable for identification of the natural or legal person."}
+      ]
+    },
+    "CountryCode": {
+      "type": "string",
+      "description": "Two alphabetic characters representing an ISO-3166 Alpha-2 country, including the code 'XX' to represent 'an indicator for unknown States, other entities or organisations'",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "RegistrationAuthority": {
+      "type": "string",
+      "description": "8-character code representing a legal entity registration authority (e.g. RA000099).",
+      "pattern": "^RA([0-9]{6})$"
+    },
+    "NationalIdentifierTypeCode": {
+      "type": "string",
+      "description": "Identifies the national identification type.",
+      "oneOf": [
+        {"const": "ARNU", "description": "Alien registration number: Number assigned by a government agency to identify foreign nationals."},
+        {"const": "CCPT", "description": "Passport number: Number assigned by a passport authority."},
+        {"const": "RAID", "description": "Registration authority identifier: Identifier of a legal entity as maintained by a registration authority."},
+        {"const": "DRLC", "description": "Driver license number: Number assigned to a driver's license."},
+        {"const": "FIIN", "description": "Foreign investment identity number: Number assigned to a foreign investor (other than the alien number)."},
+        {"const": "TXID", "description": "Tax identification number: Number assigned by a tax authority to an entity."},
+        {"const": "SOCS", "description": "Social security number: Number assigned by a social security agency."},
+        {"const": "IDCD", "description": "Identity card number: Number assigned by a national authority to an identity card."},
+        {"const": "LEIX", "description": "Legal entity identifier: Legal Entity Identifier (LEI) assigned in accordance with ISO 1744211."},
+        {"const": "MISC", "description": "Unspecified: A national identifier which may be known but which cannot otherwise be categorized or the category of which the sender is unable to determine."}
+      ]
+    },
+    "Number": {
+      "type": "integer",
+      "description": "Number represented as an integer, maximum 18 digits, no fractional part.",
+      "minimum": -999999999999999999,
+      "maximum": 999999999999999999
+    },
+    "TransliterationMethodCode": {
+      "type": "string",
+      "description": "Identifies the national script from which transliteration to Latin script is applied.",
+      "oneOf": [
+        {"const": "arab", "description": "Arabic (Arabic language): ISO 233-2:1993"},
+        {"const": "aran", "description": "Arabic (Persian language): ISO 233-2:1999"},
+        {"const": "armn", "description": "Armenian: ISO 9985:1996"},
+        {"const": "cyrl", "description": "Cyrillic: ISO 9:1995"},
+        {"const": "deva", "description": "Devanagari & related Indic: ISO 15919:2001"},
+        {"const": "geor", "description": "Georgian: ISO 9984:1996"},
+        {"const": "grek", "description": "Greek: ISO 843:1997"},
+        {"const": "hani", "description": "Han (Hanzi, Kanji, Hanja): ISO 7098:2015"},
+        {"const": "hebr", "description": "Hebrew: ISO 259-2:1994"},
+        {"const": "kana", "description": "Kana: ISO 3602:1989"},
+        {"const": "kore", "description": "Korean: Revised Romanization of Korean"},
+        {"const": "thai", "description": "Thai: ISO 11940-2:2007"},
+        {"const": "othr", "description": "Script other than those listed above"}
+      ]
+    },
+    "PayloadVersionCode": {
+      "type": "string",
+      "description": "The version of IVMS 101 to which the payload complies.",
+      "oneOf": [
+        {"const": "101", "description": "IVMS 101: Published May 2020"},
+        {"const": "101.2023", "description": "IVMS 101.2023: Published August 2023"}
+      ]
+    }
+  }
+}
