@@ -29,6 +29,8 @@ Additionally, AI models know and understand JSON and JSON schemas, and modern mo
 10. The OriginatingVASP and BeneficiaryVASP data structures could be specified as LegalPerson instead of Person since no account numbers are needed; or can a VASP be a NaturalPerson?
 11. In §5.2.4.1 the natural person name identifier type is listed as `naturalPersonNameIdentifierType` but in the examples it is `nameIdentifierType`; we have stuck with `nameIdentifierType` since current JSON implementations use that.
 12. In §5.2.12.1 the legal person name identifier type is listed as `legalPersonNameIdentifierType` but the natural person name identifier type in the examples is `nameIdentifierType`.
+13. The ivmsvalidator example below fails, see the example for the failure reasons.
+14. Constraints C1 OriginatorInformationNaturalPerson and C4 OriginatorInformationLegalPerson only apply to the originator; does it also have to apply to the originating VASP?
 
 ## Examples
 
@@ -77,3 +79,8 @@ VASP C routes ETH transfers through the intermediary VASP E.
 See [examples/ivmsvalidator.json](examples/ivmsvalidator.json)
 
 This example JSON is from [ivmsvalidator.com](https://ivmsvalidator.com/).
+
+Note that this example fails for the following reasons:
+
+1. No `payloadMetadata` field with `payloadVersion`.
+2. Uses `originatorPersons`/`beneficiaryPersons` rather than `originatorPerson`/`beneficiaryPerson`.

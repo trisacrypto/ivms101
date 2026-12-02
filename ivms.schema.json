@@ -30,7 +30,25 @@
           "type": "array",
           "description": "The account holder who allows the VA transfer from that account or, where there is no account, the natural or legal person that places the order with the originating VASP to perform the VA transfer.",
           "items": {
-            "$ref": "https://www.intervasp.org/schemas/101.2023/person"
+            "$ref": "https://www.intervasp.org/schemas/101.2023/person",
+            "$comment": "C1 OriginatorInformationNaturalPerson and C4 OriginatorInformationLegalPerson apply to originators only.",
+            "properties": {
+              "naturalPerson": {
+                "anyOf": [
+                  {"required": ["geographicAddress"]},
+                  {"required": ["customerIdentification"]},
+                  {"required": ["nationalIdentification"]},
+                  {"required": ["dateAndPlaceOfBirth"]}
+                ]
+              },
+              "legalPerson": {
+                "anyOf": [
+                  {"required": ["geographicAddress"]},
+                  {"required": ["nationalIdentification"]},
+                  {"required": ["customerIdentification"]}
+                ]
+              }
+            }
           },
           "minItems": 1,
           "uniqueItems": true

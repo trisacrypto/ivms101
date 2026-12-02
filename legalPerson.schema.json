@@ -95,10 +95,5 @@
       "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/CountryCode"
     }
   },
-  "required": ["name"],
-  "anyOf": [
-    {"required": ["geographicAddress"]},
-    {"required": ["nationalIdentification"]},
-    {"required": ["customerIdentification"]}
-  ]
+  "required": ["name"]
 }
