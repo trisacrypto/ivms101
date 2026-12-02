@@ -1,6 +1,19 @@
 # IVMS 101.2023 JSON Schemas
 
-JSON Schema for the [IVMS 101.2023 Specification](https://www.intervasp.org/): Forwarded to InterVASP for Review and Adoption.
+A [JSON Schema](https://json-schema.org/) for the [IVMS 101.2023 Specification](https://www.intervasp.org/): Forwarded to InterVASP for review and adoption.
+
+## Why a JSON Schema is Important
+
+There are two primary reasons a JSON schema is important:
+
+1. To facilitate programatic data exchage between VASPs
+2. To enable AI functionality to correctly generate IVMS101 documents
+
+There are several implementations of IVMS 101 in the wild; 21 Analytics has produced a subset of the full spec that they validate at [ivmsvalidator.com](https://ivmsvalidator.com/). TRISA has also developed an implementation that covers the full spec, and made it compatible with the 21 Analytics version; however 21 Analytics requires the subset not the full spec. There are also some minor inconsistencies (addressed below in Notes and Issues) that can cause implementations to deviate from each other.
+
+A JSON specification that is defined and hosted by InterVASP would create a reference specification that would be usable by all. Other data types such as YAML and XML could be transpiled into JSON and validated against the spec. This would eliminate any questions of compatibility and promote travel rule interoperability.
+
+Additionally, AI models know and understand JSON and JSON schemas, and modern models can be given JSON schemas to produce outputs that match the schema. Having an IVMS 101 JSON schema would allow VASPs to implement AI more effectively in their travel rule solutions, and ensure that we can all work more quickly towards compliance activities.
 
 ## Notes and Issues
 
@@ -21,7 +34,7 @@ JSON Schema for the [IVMS 101.2023 Specification](https://www.intervasp.org/): F
 
 ### Business Example 1 -- §8.1
 
-See [examples/business_example_001.json].
+See [examples/business_example_001.json](examples/business_example_001.json).
 
 VASP A, on behalf of originator Alice Smith, transfers 1BTC to Bob Barnes, who holds a custodial wallet with VASP B.
 
@@ -39,7 +52,7 @@ VASP A is a financial institution providing covered VA activities. For the purpo
 
 ### Business Example 2 -- §8.2
 
-See [examples/business_example_002.json].
+See [examples/business_example_002.json](examples/business_example_002.json).
 
 VASP C, on behalf of originator 吴信利 (Xinli Wu), transfers 1 ETH to ABC Limited (trading as CBA Trading), which holds a custodial wallet with VASP D. VASP C routes ETH transfers through the intermediary VASP E.
 
@@ -61,6 +74,6 @@ VASP C routes ETH transfers through the intermediary VASP E.
 
 ### IVMS Validator Example
 
-See [examples/ivmsvalidator.json]
+See [examples/ivmsvalidator.json](examples/ivmsvalidator.json)
 
 This example JSON is from [ivmsvalidator.com](https://ivmsvalidator.com/).
