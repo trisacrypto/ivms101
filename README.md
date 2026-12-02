@@ -15,6 +15,38 @@ A JSON specification that is defined and hosted by InterVASP would create a refe
 
 Additionally, AI models know and understand JSON and JSON schemas, and modern models can be given JSON schemas to produce outputs that match the schema. Having an IVMS 101 JSON schema would allow VASPs to implement AI more effectively in their travel rule solutions, and ensure that we can all work more quickly towards compliance activities.
 
+## Bundling and Validation
+
+The schema is split across several `*.schema.json` files that reference each other by `$id`. The [jsonschema CLI](https://github.com/sourcemeta/jsonschema) can bundle them into a single schema file and validate IVMS101 JSON files against them. To install `jsonschema`, follow the [installation instructions](https://github.com/sourcemeta/jsonschema#installation) in the jsonschema CLI repository.
+
+Run the following commands from the root of this repository. The `--resolve . --extension .schema.json` options import every `*.schema.json` file in the repository so that the references between the schemas can be resolved.
+
+### Bundling
+
+To bundle `ivms.schema.json` and all of the schemas it references into a single schema file:
+
+```
+jsonschema bundle ivms.schema.json --resolve . --extension .schema.json > ivms101.bundle.json
+```
+
+Note that `--resolve .` searches subdirectories as well, so do not save the bundle inside the repository with a `.schema.json` extension; it would be imported alongside the schemas it was built from and the commands would fail with a `Conflicting schemas for the same identifier` error.
+
+### Validation
+
+To validate an IVMS101 JSON file against the bundled schema:
+
+```
+jsonschema validate ivms101.bundle.json examples/business_example_001.json
+```
+
+The bundle is self-contained, so no `--resolve` is needed. To validate without bundling first, use `ivms.schema.json` and resolve the other schemas:
+
+```
+jsonschema validate ivms.schema.json examples/business_example_001.json --resolve . --extension .schema.json
+```
+
+If the file is valid, `jsonschema` reports `1 validated, 1 passed, 0 failed`; otherwise it describes the validation errors and exits with a non-zero status. Add `--verbose` for per-file results when validating multiple files.
+
 ## Notes and Issues
 
 1. The `Person` element `accountNumber` is a [0..n] list and could be named `accountNumbers`.
