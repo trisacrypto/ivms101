@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://www.intervasp.org/schemas/naturalPerson",
+  "$id": "https://www.intervasp.org/schemas/101.2023/naturalPerson",
   "title": "NaturalPerson",
   "description": "A distinct identifier used by governments of countries to uniquely identify a natural or legal person.",
   "$comment": "C7 ValidNationalIdentifierLegalPerson: A legal person must have a value for nationalIdentifierType of either 'RAID' or 'MISC' or 'LEIX' or 'TXID'. C9 CompleteNationalIdentifierLegalPerson: A LegalPerson must not have a value for countryOfIssue and (must have a value for the element RegistrationAuthority if the value for nationalIdentifierType is not 'LEIX' and must not have a value for the element RegistrationAuthority if the value for nationalIdentifierType is 'LEIX').",
@@ -9,21 +9,21 @@
     "nationalIdentifier": {
       "description": "An identifier issued by an appropriate issuing authority.",
       "$comment": "C11 ValidLEI: A LegalPerson with a nationalIdentifierType of 'LEIX' must have a value for the element nationalIdentifier that adheres to the convention as stated in datatype 'LEIText'.",
-      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max35Text"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max35Text"
     },
     "nationalIdentifierType": {
       "description": "Specifies the type of identifier specified.",
-      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/NationalIdentifierTypeCode"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/NationalIdentifierTypeCode"
     },
     "countryOfIssue": {
       "description": "Country of the issuing authority.",
       "$comment": "C3 Country: The value used for the field country must be present on the ISO-3166-1 alpha-2 codes or the value XX.",
-      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/CountryCode"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/CountryCode"
     },
     "registrationAuthority": {
       "description": "A code specifying the registration authority.",
       "$comment": "C10 RegistrationAuthority: The value used for the applicable element must be present on the GLEIF Registration Authorities List.",
-      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/RegistrationAuthority"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/RegistrationAuthority"
     }
   },
   "required": ["nationalIdentifier", "nationalIdentifierType"]

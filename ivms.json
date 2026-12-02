@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.intervasp.org/schemas/101.2023/ivms",
+  "title": "IVMS",
+  "description": "The Intervasp Message Schema (IVMS) is a JSON schema for the Intervasp message format.",
+  "$defs": {
+    "IntermediaryVASP": {
+      "type": "object",
+      "description": "",
+      "properties": {
+        "intermediaryVASP": {
+          "definition": "The VASP in a serial chain that receives and retransmits a VA transfer on behalf of the originating VASP and the beneficiary VASP, or another intermediary VASP.",
+          "$ref": "https://www.intervasp.org/schemas/101.2023/person"
+        },
+        "sequence": {
+          "description": "The sequence in a serial chain at which the corresponding intermediary VASP participates in the transfer.",
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Number"
+        }
+      },
+      "required": ["intermediaryVASP", "sequence"]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "originator": {
+      "type": "object",
+      "description": "The originator is defined in Section 1.1 as the account holder who allows the VA transfer from that account or, where there is no account, the natural or legal person that places the order with the originating VASP to perform the VA transfer.",
+      "properties": {
+        "originatorPerson": {
+          "type": "array",
+          "description": "The account holder who allows the VA transfer from that account or, where there is no account, the natural or legal person that places the order with the originating VASP to perform the VA transfer.",
+          "items": {
+            "$ref": "https://www.intervasp.org/schemas/101.2023/person"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["originatorPerson"]
+    },
+    "beneficiary": {
+      "type": "object",
+      "description": "The beneficiary is defined in Section 1.1 as the natural or legal person or legal arrangement who is identified by the originator as the receiver of the requested VA transfer.",
+      "properties": {
+        "beneficiaryPerson": {
+          "type": "array",
+          "description": "The natural or legal person or legal arrangement who is identified by the originator as the receiver of the requested VA transfer.",
+          "items": {
+            "$ref": "https://www.intervasp.org/schemas/101.2023/person"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["beneficiaryPerson"]
+    },
+    "originatingVASP": {
+      "type": "object",
+      "description": "The originating VASP is defined in Section 1.1 as the VASP which initiates the VA transfer, and transfers the VA upon receiving the request for a VA transfer on behalf of the originator.",
+      "properties": {
+        "originatingVASP": {
+          "type": "object",
+          "description": "Refers to the VASP which initiates the VA transfer, and transfers the VA upon receiving the request for a VA transfer on behalf of the originator.",
+          "$ref": "https://www.intervasp.org/schemas/101.2023/person"
+        }
+      },
+      "required": ["originatingVASP"]
+    },
+    "beneficiaryVASP": {
+      "type": "object",
+      "description": "The beneficiary is defined in Section 1.1 as the VASP which receives the transfer of a virtual asset from the originating VASP directly or through an intermediary VASP and makes the funds available to the beneficiary.",
+      "properties": {
+        "beneficiaryVASP": {
+          "type": "object",
+          "description": "The VASP which receives the transfer of a virtual asset from the originating VASP directly or through an intermediary VASP and makes the funds available to the beneficiary.",
+          "$ref": "https://www.intervasp.org/schemas/101.2023/person"
+        }
+      },
+      "required": ["beneficiaryVASP"]
+    },
+    "transferPath": {
+      "transferPath": {
+        "type": "array",
+        "description": "The intermediary VASP(s) participating in a serial chain that receive and retransmit a VA transfer on behalf of the originating VASP and the beneficiary VASP, or another intermediary VASP, together with their corresponding sequence number.",
+        "$comment": "C12 sequentialIntegrity: Occurrences of this component must have a corresponding sequence value starting from 0 and remain uninterrupted through to the final instance.",
+        "items": {
+          "$ref": "$defs/IntermediaryVASP"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      }
+    },
+    "payloadMetadata": {
+      "type": "object",
+      "description": "Data describing the contents of the payload.",
+      "properties": {
+        "transliterationMethod": {
+          "description": "The method used to map from a national system of writing to Latin script.",
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/TransliterationMethodCode"
+        },
+        "payloadVersion": {
+          "description": "The version of IVMS 101 to which the payload complies.",
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/PayloadVersionCode"
+        }
+      },
+      "required": ["payloadVersion"]
+    }
+  },
+  "required": ["originator", "beneficiary", "payloadMetadata"]
+}

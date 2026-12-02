@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://www.intervasp.org/schemas/legalPerson",
+  "$id": "https://www.intervasp.org/schemas/101.2023/legalPerson",
   "title": "LegalPerson",
   "description": "Refers to any entity other than a natural person that can establish a permanent customer relationship with an affected entity or otherwise own property. This can include companies, bodies corporate, foundations, anstalt, partnerships, or associations and other relevantly similar entities.",
   "$comment": "C4 OriginatorInformationLegalPerson: If the originator is a LegalPerson either (geographicAddress with an addressType value of 'GEOG') and/or nationalIdentification and/or customerIdentification is required.",
@@ -11,11 +11,11 @@
       "properties": {
         "legalPersonName": {
           "description": "Name by which the legal person is known.",
-          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LocalMax100Text"
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/LocalMax100Text"
         },
         "legalPersonNameIdentifierType": {
           "description": "The nature of the name specified.",
-          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LegalPersonNameTypeCode"
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/LegalPersonNameTypeCode"
         }
       },
       "required": ["legalPersonName", "legalPersonNameIdentifierType"]
@@ -37,11 +37,11 @@
             "properties": {
               "legalPersonName": {
                 "description": "Name by which the legal person is known.",
-                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max100Text"
+                "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max100Text"
               },
               "legalPersonNameIdentifierType": {
                 "description": "The nature of the name specified.",
-                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LegalPersonNameTypeCode"
+                "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/LegalPersonNameTypeCode"
               }
             },
             "required": ["legalPersonName", "legalPersonNameIdentifierType"]
@@ -75,24 +75,24 @@
       "description": "The address of the legal person.",
       "$comment": "C8 ValidAddress: There must be at least one occurrence of the element addressLine or (streetName and buildingName and/or buildingNumber).",
       "items": {
-        "$ref": "https://www.intervasp.org/schemas/address"
+        "$ref": "https://www.intervasp.org/schemas/101.2023/address"
       },
       "minItems": 0,
       "uniqueItems": true
     },
     "customerIdentification": {
       "description": "A distinct identifier that uniquely identifies the person to the institution in context.",
-      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max50Text"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max50Text"
     },
     "nationalIdentification": {
       "description": "A distinct identifier used by governments of countries to uniquely identify a natural or legal person.",
       "$comment": "C7 ValidNationalIdentifierLegalPerson: A legal person must have a value for nationalIdentifierType of either 'RAID' or 'MISC' or 'LEIX' or 'TXID'. C9 CompleteNationalIdentifierLegalPerson: A LegalPerson must not have a value for countryOfIssue and (must have a value for the element RegistrationAuthority if the value for nationalIdentifierType is not 'LEIX' and must not have a value for the element RegistrationAuthority if the value for nationalIdentifierType is 'LEIX').",
-      "$ref": "https://www.intervasp.org/schemas/nationalIdentification"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/nationalIdentification"
     },
     "countryOfRegistration": {
       "description": "The country in which the legal person is registered. ",
       "$comment": "C3 Country: The value used for the field country must be present on the ISO-3166-1 alpha-2 codes or the value XX.",
-      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/CountryCode"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/CountryCode"
     }
   },
   "required": ["name"],

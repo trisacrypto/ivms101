@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://www.intervasp.org/schemas/datatypes",
+  "$id": "https://www.intervasp.org/schemas/101.2023/datatypes",
   "title": "Datatypes",
   "description": "Datatypes defined in Section 5.3 of the IVMS 101.2023 Specification.",
   "$defs": {

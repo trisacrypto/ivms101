@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://www.intervasp.org/schemas/naturalPerson",
+  "$id": "https://www.intervasp.org/schemas/101.2023/naturalPerson",
   "title": "NaturalPerson",
   "description": "Refers to a uniquely distinguishable individual; one single person.",
   "$comment": "C1 OriginatorInformationNaturalPerson: If the originator is a NaturalPerson either (geographicAddress with an addressType value of 'GEOG' or 'HOME' or 'BIZZ') and/or customerIdentification and/or nationalIdentification and/or dateAndPlaceOfBirth is required.",
@@ -11,14 +11,14 @@
       "properties": {
         "primaryIdentifier": {
           "description": "This may be the family name, the maiden name or the married name, the main name, the surname, and in some cases, the entire name where the natural person's name cannot be divided into two parts, or where the sender is unable to divide the natural person's name into two parts.",
-          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LocalMax100Text"
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/LocalMax100Text"
         },
         "secondaryIdentifier": {
           "description": "These may be the forenames, familiar names, given names, initials, prefixes, suffixes or Roman numerals (where considered to be legally part of the name) or any other secondary names.",
-          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LocalMax100Text"
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/LocalMax100Text"
         },
         "naturalPersonNameIdentifierType": {
-          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/NaturalPersonNameIdentifierType"
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/NaturalPersonNameIdentifierType"
         }
       },
       "required": ["primaryIdentifier", "naturalPersonNameIdentifierType"]
@@ -41,14 +41,14 @@
             "properties": {
               "primaryIdentifier": {
                 "description": "This may be the family name, the maiden name or the married name, the main name, the surname, and in some cases, the entire name where the natural person's name cannot be divided into two parts, or where the sender is unable to divide the natural person's name into two parts.",
-                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max100Text"
+                "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max100Text"
               },
               "secondaryIdentifier": {
                 "description": "These may be the forenames, familiar names, given names, initials, prefixes, suffixes or Roman numerals (where considered to be legally part of the name) or any other secondary names.",
-                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max100Text"
+                "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max100Text"
               },
               "naturalPersonNameIdentifierType": {
-                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/NaturalPersonNameIdentifierType"
+                "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/NaturalPersonNameIdentifierType"
               }
             },
             "required": ["primaryIdentifier", "naturalPersonNameIdentifierType"]
@@ -82,18 +82,18 @@
       "description": "A list of the particulars of locations at which a person may be communicated with.",
       "$comment": "C8 ValidAddress: There must be at least one occurrence of the element addressLine or (streetName and buildingName and/or buildingNumber).",
       "items": {
-        "$ref": "https://www.intervasp.org/schemas/address"
+        "$ref": "https://www.intervasp.org/schemas/101.2023/address"
       },
       "minItems": 0,
       "uniqueItems": true
     },
     "nationalIdentification": {
       "description": "A distinct identifier used by governments of countries to uniquely identify a natural or legal person.",
-      "$ref": "https://www.intervasp.org/schemas/nationalIdentification"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/nationalIdentification"
     },
     "customerIdentification": {
       "description": "Definition: a distinct identifier that uniquely identifies the person to the institution in context.",
-      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max50Text"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max50Text"
     },
     "dateAndPlaceOfBirth": {
       "type": "object",
@@ -103,11 +103,11 @@
         "dateOfBirth": {
           "description": "Date on which a person is born.",
           "$comment": "C2 DateInPast: If dateOfBirth is specified, the date specified must be a historic date (i.e. a date prior to the current date)",
-          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Date"
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Date"
         },
         "placeOfBirth": {
           "description": "The town and/or the city and/or the suburb and/or the country subdivision and/or the country where the person was born.",
-          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max70Text"
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max70Text"
         }
       },
       "required": ["dateOfBirth", "placeOfBirth"]
@@ -115,7 +115,7 @@
     "countryOfResidence": {
       "description": "Country in which a person resides (the place of a person's home).",
       "$comment": "C3 Country: The value used for the field country must be present on the ISO-3166-1 alpha-2 codes or the value XX.",
-      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/CountryCode"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/CountryCode"
     }
   },
   "required": ["name"],
