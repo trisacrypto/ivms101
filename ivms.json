@@ -9,7 +9,7 @@
       "description": "",
       "properties": {
         "intermediaryVASP": {
-          "definition": "The VASP in a serial chain that receives and retransmits a VA transfer on behalf of the originating VASP and the beneficiary VASP, or another intermediary VASP.",
+          "description": "The VASP in a serial chain that receives and retransmits a VA transfer on behalf of the originating VASP and the beneficiary VASP, or another intermediary VASP.",
           "$ref": "https://www.intervasp.org/schemas/101.2023/person"
         },
         "sequence": {
@@ -79,15 +79,18 @@
       "required": ["beneficiaryVASP"]
     },
     "transferPath": {
-      "transferPath": {
-        "type": "array",
-        "description": "The intermediary VASP(s) participating in a serial chain that receive and retransmit a VA transfer on behalf of the originating VASP and the beneficiary VASP, or another intermediary VASP, together with their corresponding sequence number.",
-        "$comment": "C12 sequentialIntegrity: Occurrences of this component must have a corresponding sequence value starting from 0 and remain uninterrupted through to the final instance.",
-        "items": {
-          "$ref": "$defs/IntermediaryVASP"
-        },
-        "minItems": 0,
-        "uniqueItems": true
+      "type": "object",
+      "properties": {
+        "transferPath": {
+          "type": "array",
+          "description": "The intermediary VASP(s) participating in a serial chain that receive and retransmit a VA transfer on behalf of the originating VASP and the beneficiary VASP, or another intermediary VASP, together with their corresponding sequence number.",
+          "$comment": "C12 sequentialIntegrity: Occurrences of this component must have a corresponding sequence value starting from 0 and remain uninterrupted through to the final instance.",
+          "items": {
+            "$ref": "#/$defs/IntermediaryVASP"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
       }
     },
     "payloadMetadata": {

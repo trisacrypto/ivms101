@@ -7,7 +7,7 @@
   "type": "object",
   "properties": {
     "addressType": {
-      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/AddressType"
+      "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/AddressTypeCode"
     },
     "department": {
       "description": "Identification of a division of a large organisation or building.",

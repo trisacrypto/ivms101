@@ -18,7 +18,7 @@
           "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/LocalMax100Text"
         },
         "nameIdentifierType": {
-          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/NaturalPersonNameIdentifierType"
+          "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/NaturalPersonNameTypeCode"
         }
       },
       "required": ["primaryIdentifier", "nameIdentifierType"]
@@ -48,10 +48,10 @@
                 "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max100Text"
               },
               "nameIdentifierType": {
-                "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/NaturalPersonNameIdentifierType"
+                "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/NaturalPersonNameTypeCode"
               }
             },
-            "required": ["primaryIdentifier", "naturalPersonNameIdentifierType"]
+            "required": ["primaryIdentifier", "nameIdentifierType"]
           },
           "minItems": 1,
           "uniqueItems": true
@@ -60,7 +60,7 @@
           "type": "array",
           "description": "Full name separated into primary and secondary identifier using local characters.",
           "items": {
-            "$ref": "$defs/LocalNaturalPersonNameID"
+            "$ref": "#/$defs/LocalNaturalPersonNameID"
           },
           "minItems": 0,
           "uniqueItems": true
@@ -69,7 +69,7 @@
           "type": "array",
           "description": "Alternate representation of a name that corresponds to the manner the name is pronounced.",
           "items": {
-            "$ref": "$defs/LocalNaturalPersonNameID"
+            "$ref": "#/$defs/LocalNaturalPersonNameID"
           },
           "minItems": 0,
           "uniqueItems": true

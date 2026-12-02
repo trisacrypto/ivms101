@@ -1,0 +1,65 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      # Release tags of the form YYYY.MM, e.g. 2026.12
+      - "[0-9][0-9][0-9][0-9].0[1-9]"
+      - "[0-9][0-9][0-9][0-9].1[0-2]"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Schemas
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Install JSON Schema CLI
+        uses: sourcemeta/jsonschema@v17.3.3
+
+      # The glob only matches top-level files, so examples/ is not checked.
+      - name: Validate Schemas against their Metaschema
+        run: jsonschema metaschema --verbose --continue *.json
+
+  build:
+    name: Build Schema
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Install JSON Schema CLI
+        uses: sourcemeta/jsonschema@v17.3.3
+
+      # Inlines every schema referenced from ivms.json into a single document;
+      # fails if a reference to another schema file cannot be resolved.
+      - name: Bundle Schemas
+        run: |
+          resolve=()
+          for schema in *.json; do
+            resolve+=(--resolve "$schema")
+          done
+          mkdir -p build
+          jsonschema bundle ivms.json "${resolve[@]}" > build/ivms101.json
+
+      - name: Validate Bundle against its Metaschema
+        run: jsonschema metaschema --verbose build/ivms101.json
+
+      # Fails if any reference inside the bundle points at a missing definition.
+      - name: Compile Bundle
+        run: jsonschema compile build/ivms101.json > /dev/null
+
+      - name: Upload Bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: ivms101-schema
+          path: build/ivms101.json
+          if-no-files-found: error

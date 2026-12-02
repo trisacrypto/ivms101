@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://www.intervasp.org/schemas/101.2023/naturalPerson",
-  "title": "NaturalPerson",
+  "$id": "https://www.intervasp.org/schemas/101.2023/nationalIdentification",
+  "title": "NationalIdentification",
   "description": "A distinct identifier used by governments of countries to uniquely identify a natural or legal person.",
   "$comment": "C7 ValidNationalIdentifierLegalPerson: A legal person must have a value for nationalIdentifierType of either 'RAID' or 'MISC' or 'LEIX' or 'TXID'. C9 CompleteNationalIdentifierLegalPerson: A LegalPerson must not have a value for countryOfIssue and (must have a value for the element RegistrationAuthority if the value for nationalIdentifierType is not 'LEIX' and must not have a value for the element RegistrationAuthority if the value for nationalIdentifierType is 'LEIX').",
   "type": "object",

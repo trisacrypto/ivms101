@@ -53,7 +53,7 @@
           "type": "array",
           "description": "List of the names and type of names by which the legal person is known using local characters.",
           "items": {
-            "$ref": "$defs/LocalLegalPersonNameID"
+            "$ref": "#/$defs/LocalLegalPersonNameID"
           },
           "minItems": 0,
           "uniqueItems": true
@@ -62,7 +62,7 @@
           "type": "array",
           "description": "List of the alternate representation of a name that corresponds to the manner the name is pronounced.",
           "items": {
-            "$ref": "$defs/LocalLegalPersonNameID"
+            "$ref": "#/$defs/LocalLegalPersonNameID"
           },
           "minItems": 0,
           "uniqueItems": true
