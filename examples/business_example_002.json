@@ -57,7 +57,7 @@
   "transferPath": {
     "transferPath": [
       {
-        "intermediateVASP": {
+        "intermediaryVASP": {
           "legalPerson": {
             "name": {
               "nameIdentifier": [

@@ -24,7 +24,8 @@ jobs:
       - name: Install JSON Schema CLI
         uses: sourcemeta/jsonschema@v17.3.3
 
-      # The glob only matches top-level files, so examples/ is not checked.
+      # The glob only matches top-level files; the instances in examples/ are
+      # validated against the bundle in the build job.
       - name: Validate Schemas against their Metaschema
         run: jsonschema metaschema --verbose --continue *.schema.json
 
@@ -56,6 +57,14 @@ jobs:
       # Fails if any reference inside the bundle points at a missing definition.
       - name: Compile Bundle
         run: jsonschema compile build/ivms101.schema.json > /dev/null
+
+      - name: Validate Examples against the Bundle
+        run: jsonschema validate --verbose --continue build/ivms101.schema.json examples/business_example_*.json
+
+      # This example is from ivmsvalidator.com and is expected not to conform
+      # (see the README); fails if the bundle starts accepting it.
+      - name: Check the ivmsvalidator.com Example is Rejected
+        run: jsonschema validate --verbose --invalid build/ivms101.schema.json examples/ivmsvalidator.json
 
       - name: Upload Bundle
         uses: actions/upload-artifact@v7
