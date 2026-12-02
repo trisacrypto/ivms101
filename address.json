@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.intervasp.org/schemas/address",
+  "title": "Address",
+  "description": "The particulars of a location at which a person may be communicated with.",
+  "$comment": "C8 ValidAddress: There must be at least one occurrence of the element addressLine or (streetName and buildingName and/or buildingNumber).",
+  "type": "object",
+  "properties": {
+    "addressType": {
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/AddressType"
+    },
+    "department": {
+      "description": "Identification of a division of a large organisation or building.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max50Text"
+    },
+    "subDepartment": {
+      "description": "Identification of a sub-division of a large organisation or building.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max70Text"
+    },
+    "streetName": {
+      "description": "Name of a street or thoroughfare.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max70Text"
+    },
+    "buildingNumber": {
+      "description": "Number that identifies the position of a building on a street.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max16Text"
+    },
+    "buildingName": {
+      "description": "Name of the building or house.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max35Text"
+    },
+    "floor": {
+      "description": "Floor or storey within a building.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max70Text"
+    },
+    "postBox": {
+      "description": "Numbered box in a post office, assigned to a person or organisation, where letters are kept until called for.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max16Text"
+    },
+    "room": {
+      "description": "Building room number.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max70Text"
+    },
+    "postCode": {
+      "description": "Identifier consisting of a group of letters and/or numbers that is added to a postal address to assist the sorting of mail.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max16Text"
+    },
+    "townName": {
+      "description": "Name of a built-up area, with defined boundaries, and a local government.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max35Text"
+    },
+    "townLocationName": {
+      "description": "Specific location name within the town.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max35Text"
+    },
+    "districtName": {
+      "description": "Identifies a subdivision within a country subdivision.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max35Text"
+    },
+    "countrySubDivision": {
+      "description": "Definition: Identifies a subdivision of a country for example, state, region, province, départment or county.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max35Text"
+    },
+    "addressLine": {
+      "description": "Information that locates and identifies a specific address, as defined by postal services, presented in free format text.",
+      "type": "array",
+      "items": {
+        "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max70Text"
+      },
+      "minItems": 0,
+      "maxItems": 7,
+      "uniqueItems": true
+    },
+    "country": {
+      "description": "Nation with its own government.",
+      "$comment": "C3 ValidCountry: The value of the element country must be one of the ISO 3166-1 alpha-2 codes.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/CountryCode"
+    }
+  },
+  "required": ["addressType", "country"],
+  "oneOf": [
+    {"required": ["addressLine"]},
+    {"required": ["streetName"], "anyOf": [{"required": ["buildingName"]}, {"required": ["buildingNumber"]}]}
+  ]
+}

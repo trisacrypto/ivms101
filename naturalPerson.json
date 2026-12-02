@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.intervasp.org/schemas/naturalPerson",
+  "title": "NaturalPerson",
+  "description": "Refers to a uniquely distinguishable individual; one single person.",
+  "$comment": "C1 OriginatorInformationNaturalPerson: If the originator is a NaturalPerson either (geographicAddress with an addressType value of 'GEOG' or 'HOME' or 'BIZZ') and/or customerIdentification and/or nationalIdentification and/or dateAndPlaceOfBirth is required.",
+  "$defs": {
+    "LocalNaturalPersonNameID": {
+      "type": "object",
+      "description": "List of full names separated into primary and secondary identifier, localized or phonetic.",
+      "properties": {
+        "primaryIdentifier": {
+          "description": "This may be the family name, the maiden name or the married name, the main name, the surname, and in some cases, the entire name where the natural person's name cannot be divided into two parts, or where the sender is unable to divide the natural person's name into two parts.",
+          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LocalMax100Text"
+        },
+        "secondaryIdentifier": {
+          "description": "These may be the forenames, familiar names, given names, initials, prefixes, suffixes or Roman numerals (where considered to be legally part of the name) or any other secondary names.",
+          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LocalMax100Text"
+        },
+        "naturalPersonNameIdentifierType": {
+          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/NaturalPersonNameIdentifierType"
+        }
+      },
+      "required": ["primaryIdentifier", "naturalPersonNameIdentifierType"]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "object",
+      "description": "The distinct words used as identification for an individual.",
+      "$comment": "C6 LegalNamePresentNaturalPerson: At least one occurrence of naturalPersonNameID must have the value 'LEGL' specified in the element naturalPersonNameIdentifierType.",
+      "properties": {
+        "nameIdentifier": {
+          "type": "array",
+          "description": "List of full names separated into primary and secondary identifier.",
+          "$comment": "C6 LegalNamePresentNaturalPerson: At least one occurrence of naturalPersonNameID must have the value 'LEGL' specified in the element naturalPersonNameIdentifierType.",
+          "items": {
+            "type": "object",
+            "description": "Full name separated into primary and secondary identifier.",
+            "properties": {
+              "primaryIdentifier": {
+                "description": "This may be the family name, the maiden name or the married name, the main name, the surname, and in some cases, the entire name where the natural person's name cannot be divided into two parts, or where the sender is unable to divide the natural person's name into two parts.",
+                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max100Text"
+              },
+              "secondaryIdentifier": {
+                "description": "These may be the forenames, familiar names, given names, initials, prefixes, suffixes or Roman numerals (where considered to be legally part of the name) or any other secondary names.",
+                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max100Text"
+              },
+              "naturalPersonNameIdentifierType": {
+                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/NaturalPersonNameIdentifierType"
+              }
+            },
+            "required": ["primaryIdentifier", "naturalPersonNameIdentifierType"]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "localNameIdentifier": {
+          "type": "array",
+          "description": "Full name separated into primary and secondary identifier using local characters.",
+          "items": {
+            "$ref": "$defs/LocalNaturalPersonNameID"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "phoneticNameIdentifier": {
+          "type": "array",
+          "description": "Alternate representation of a name that corresponds to the manner the name is pronounced.",
+          "items": {
+            "$ref": "$defs/LocalNaturalPersonNameID"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": ["nameIdentifier"]
+    },
+    "geographicAddress": {
+      "type": "array",
+      "description": "A list of the particulars of locations at which a person may be communicated with.",
+      "$comment": "C8 ValidAddress: There must be at least one occurrence of the element addressLine or (streetName and buildingName and/or buildingNumber).",
+      "items": {
+        "$ref": "https://www.intervasp.org/schemas/address"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "nationalIdentification": {
+      "description": "A distinct identifier used by governments of countries to uniquely identify a natural or legal person.",
+      "$ref": "https://www.intervasp.org/schemas/nationalIdentification"
+    },
+    "customerIdentification": {
+      "description": "Definition: a distinct identifier that uniquely identifies the person to the institution in context.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max50Text"
+    },
+    "dateAndPlaceOfBirth": {
+      "type": "object",
+      "description": "Date and place of birth of a person.",
+      "$comment": "C2 DateInPast: If dateOfBirth is specified, the date specified must be a historic date (i.e. a date prior to the current date)",
+      "properties": {
+        "dateOfBirth": {
+          "description": "Date on which a person is born.",
+          "$comment": "C2 DateInPast: If dateOfBirth is specified, the date specified must be a historic date (i.e. a date prior to the current date)",
+          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Date"
+        },
+        "placeOfBirth": {
+          "description": "The town and/or the city and/or the suburb and/or the country subdivision and/or the country where the person was born.",
+          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max70Text"
+        }
+      },
+      "required": ["dateOfBirth", "placeOfBirth"]
+    },
+    "countryOfResidence": {
+      "description": "Country in which a person resides (the place of a person's home).",
+      "$comment": "C3 Country: The value used for the field country must be present on the ISO-3166-1 alpha-2 codes or the value XX.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/CountryCode"
+    }
+  },
+  "required": ["name"],
+  "anyOf": [
+    {"required": ["geographicAddress"]},
+    {"required": ["customerIdentification"]},
+    {"required": ["nationalIdentification"]},
+    {"required": ["dateAndPlaceOfBirth"]}
+  ]
+}

@@ -83,7 +83,8 @@
     "CountryCode": {
       "type": "string",
       "description": "Two alphabetic characters representing an ISO-3166 Alpha-2 country, including the code 'XX' to represent 'an indicator for unknown States, other entities or organisations'",
-      "pattern": "^[A-Z]{2}$"
+      "pattern": "^[A-Z]{2}$",
+      "$comment": "C3 Country: The value used for the field country must be present on the ISO-3166-1 alpha-2 codes or the value XX."
     },
     "RegistrationAuthority": {
       "type": "string",

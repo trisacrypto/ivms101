@@ -3,7 +3,7 @@
   "$id": "https://www.intervasp.org/schemas/person",
   "title": "Person",
   "description": "An account holder that may act as participating party in a travel rule transaction.",
-  "$comment": "Subject to LegalPerson constraints C1, C2, C3, C6, and C8 or NaturalPerson constraints C3, C4, C5, C7, C8, C9, C10, and C11",
+  "$comment": "Subject to NaturalPerson constraints C1, C2, C3, C6, and C8 or LegalPerson constraints C3, C4, C5, C7, C8, C9, C10, and C11",
   "type": "object",
   "properties": {
     "naturalPerson": {

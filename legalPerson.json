@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.intervasp.org/schemas/legalPerson",
+  "title": "LegalPerson",
+  "description": "Refers to any entity other than a natural person that can establish a permanent customer relationship with an affected entity or otherwise own property. This can include companies, bodies corporate, foundations, anstalt, partnerships, or associations and other relevantly similar entities.",
+  "$comment": "C4 OriginatorInformationLegalPerson: If the originator is a LegalPerson either (geographicAddress with an addressType value of 'GEOG') and/or nationalIdentification and/or customerIdentification is required.",
+  "$defs": {
+    "LocalLegalPersonNameID": {
+      "type": "object",
+      "description": "List of the names and type of names by which the legal person is known using local characters.",
+      "properties": {
+        "legalPersonName": {
+          "description": "Name by which the legal person is known.",
+          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LocalMax100Text"
+        },
+        "legalPersonNameIdentifierType": {
+          "description": "The nature of the name specified.",
+          "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LegalPersonNameTypeCode"
+        }
+      },
+      "required": ["legalPersonName", "legalPersonNameIdentifierType"]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "object",
+      "description": "The name of the legal person.",
+      "$comment": "C5 LegalNamePresentLegalPerson: At least one occurrence of legalPersonNameID must have the value 'LEGL' specified in the element legalPersonNameIdentifierType.",
+      "properties": {
+        "nameIdentifier": {
+          "type": "array",
+          "description": "List of the names and types of name by which the legal person is known.",
+          "items": {
+            "type": "object",
+            "description": "The name and type of name by which the legal person is known.",
+            "properties": {
+              "legalPersonName": {
+                "description": "Name by which the legal person is known.",
+                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max100Text"
+              },
+              "legalPersonNameIdentifierType": {
+                "description": "The nature of the name specified.",
+                "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/LegalPersonNameTypeCode"
+              }
+            },
+            "required": ["legalPersonName", "legalPersonNameIdentifierType"]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "localNameIdentifier": {
+          "type": "array",
+          "description": "List of the names and type of names by which the legal person is known using local characters.",
+          "items": {
+            "$ref": "$defs/LocalLegalPersonNameID"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "phoneticNameIdentifier": {
+          "type": "array",
+          "description": "List of the alternate representation of a name that corresponds to the manner the name is pronounced.",
+          "items": {
+            "$ref": "$defs/LocalLegalPersonNameID"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": ["nameIdentifier"]
+    },
+    "geographicAddress": {
+      "type": "array",
+      "description": "The address of the legal person.",
+      "$comment": "C8 ValidAddress: There must be at least one occurrence of the element addressLine or (streetName and buildingName and/or buildingNumber).",
+      "items": {
+        "$ref": "https://www.intervasp.org/schemas/address"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "customerIdentification": {
+      "description": "A distinct identifier that uniquely identifies the person to the institution in context.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/Max50Text"
+    },
+    "nationalIdentification": {
+      "description": "A distinct identifier used by governments of countries to uniquely identify a natural or legal person.",
+      "$comment": "C7 ValidNationalIdentifierLegalPerson: A legal person must have a value for nationalIdentifierType of either 'RAID' or 'MISC' or 'LEIX' or 'TXID'. C9 CompleteNationalIdentifierLegalPerson: A LegalPerson must not have a value for countryOfIssue and (must have a value for the element RegistrationAuthority if the value for nationalIdentifierType is not 'LEIX' and must not have a value for the element RegistrationAuthority if the value for nationalIdentifierType is 'LEIX').",
+      "$ref": "https://www.intervasp.org/schemas/nationalIdentification"
+    },
+    "countryOfRegistration": {
+      "description": "The country in which the legal person is registered. ",
+      "$comment": "C3 Country: The value used for the field country must be present on the ISO-3166-1 alpha-2 codes or the value XX.",
+      "$ref": "https://www.intervasp.org/schemas/datatypes#/$defs/CountryCode"
+    }
+  },
+  "required": ["name"],
+  "anyOf": [
+    {"required": ["geographicAddress"]},
+    {"required": ["nationalIdentification"]},
+    {"required": ["customerIdentification"]}
+  ]
+}
