@@ -17,11 +17,11 @@
           "description": "These may be the forenames, familiar names, given names, initials, prefixes, suffixes or Roman numerals (where considered to be legally part of the name) or any other secondary names.",
           "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/LocalMax100Text"
         },
-        "naturalPersonNameIdentifierType": {
+        "nameIdentifierType": {
           "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/NaturalPersonNameIdentifierType"
         }
       },
-      "required": ["primaryIdentifier", "naturalPersonNameIdentifierType"]
+      "required": ["primaryIdentifier", "nameIdentifierType"]
     }
   },
   "type": "object",
@@ -47,7 +47,7 @@
                 "description": "These may be the forenames, familiar names, given names, initials, prefixes, suffixes or Roman numerals (where considered to be legally part of the name) or any other secondary names.",
                 "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max100Text"
               },
-              "naturalPersonNameIdentifierType": {
+              "nameIdentifierType": {
                 "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/NaturalPersonNameIdentifierType"
               }
             },

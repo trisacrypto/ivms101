@@ -41,7 +41,7 @@
       "description": "Building room number.",
       "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max70Text"
     },
-    "postCode": {
+    "postcode": {
       "description": "Identifier consisting of a group of letters and/or numbers that is added to a postal address to assist the sorting of mail.",
       "$ref": "https://www.intervasp.org/schemas/101.2023/datatypes#/$defs/Max16Text"
     },

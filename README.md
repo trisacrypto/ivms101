@@ -1,7 +1,6 @@
 # IVMS 101.2023 JSON Schemas
 
-JSON Schema for the [IMVS 101.2023 Specification](https://www.intervasp.org/): Forwarded to InterVASP for Review and Adoption.
-
+JSON Schema for the [IVMS 101.2023 Specification](https://www.intervasp.org/): Forwarded to InterVASP for Review and Adoption.
 
 ## Notes and Issues
 
@@ -10,8 +9,58 @@ JSON Schema for the [IMVS 101.2023 Specification](https://www.intervasp.org/): F
 3. Instead of using `enum` type arrays, we preferred to use `oneOf` with `const` so that we could add descriptions to the enum types.
 4. All codes except for `TransliterationMethodCode` are uppercase.
 5. The `NaturalPerson` element `geographicAddress` is a [0..n] list and could be named `geographicAddresses`.
-6. On p24 the Address element is defined `postcode` but on p26 it is defined as `postCode`.
+6. On p24 the Address element is defined `postcode` but on p26 it is defined as `postCode`. It is `postcode` in Business Example 1 on p55 - so that's what we went with.
 7. `originator`, `beneficiary`, `originatingVASP`, `beneficiaryVASP`, and `transferPath` all have double nested keys per current JSON implementations of IVMS 101 -- however, InterVASP should clarify if these keys should be flattened or if they need to be keep nested for future addition of fields.
 8. The originator `originatorPerson` is a list that contains at least one item and could be named `originatorPersons`.
 9. The beneficiary `beneficiaryPerson` is a list that contains at least one item and could be named `beneficiaryPersons`.
 10. The OriginatingVASP and BeneficiaryVASP data structures could be specified as LegalPerson instead of Person since no account numbers are needed; or can a VASP be a NaturalPerson?
+11. In §5.2.4.1 the natural person name identifier type is listed as `naturalPersonNameIdentifierType` but in the examples it is `nameIdentifierType`; we have stuck with `nameIdentifierType` since current JSON implementations use that.
+12. In §5.2.12.1 the legal person name identifier type is listed as `legalPersonNameIdentifierType` but the natural person name identifier type in the examples is `nameIdentifierType`.
+
+## Examples
+
+### Business Example 1 -- §8.1
+
+See [examples/business_example_001.json].
+
+VASP A, on behalf of originator Alice Smith, transfers 1BTC to Bob Barnes, who holds a custodial wallet with VASP B.
+
+#### Originator
+
+Dr Alice Smith is an American national residing at 1 Weathering Views, 24 Potential Street, 91765, Walnut, California USA. She was born on the 25th of February 1990.
+
+#### Beneficiary
+
+Mr. Bob Barnes is a Canadian national residing at 42 St Johns Close, Pershing Wells, PW3 9NZ London, UK. He was born on the 14th of January 1963 in London, Ontario.
+
+#### Originating VASP
+
+VASP A is a financial institution providing covered VA activities. For the purposes of sharing identification information per Recommendation 16, VASP A uses the geographic address of the customer. The VASP has also been assigned an LEI, which is 3M5E1GQKGL17HI8CPN20.
+
+### Business Example 2 -- §8.2
+
+See [examples/business_example_002.json].
+
+VASP C, on behalf of originator 吴信利 (Xinli Wu), transfers 1 ETH to ABC Limited (trading as CBA Trading), which holds a custodial wallet with VASP D. VASP C routes ETH transfers through the intermediary VASP E.
+
+#### Originator
+
+吴信利 (Xinli Wu) is a Chinese national residing in Dar es Salaam, Tanzania. He operates as a sole trader, contracting for a multi-national construction firm in providing civil engineering expertise. Xinli Wu is registered as such under his own name by the Business Registrations and Licensing Agency (BRELA), registration number 446005. Xinli Wu uses VASP C for safekeeping, exchanging and remittances of virtual assets used in a business capacity.
+
+#### Beneficiary
+
+ABC Limited also goes by the registered trading name of CBA Trading in Santiago, Chile. The beneficiary holds a managed wallet with VASP D.
+
+#### Originating VASP
+
+VASP C serves as an exchange for virtual assets, custodial wallet provider and provides a means to send and receive virtual assets. Each managed wallet is assigned a unique identifier. For the purposes of sharing identification information per Recommendation 16, VASP C uses the national identifier of the customer.
+
+#### Transfer Path
+
+VASP C routes ETH transfers through the intermediary VASP E.
+
+### IVMS Validator Example
+
+See [examples/ivmsvalidator.json]
+
+This example JSON is from [ivmsvalidator.com](https://ivmsvalidator.com/).
