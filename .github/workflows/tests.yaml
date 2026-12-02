@@ -26,7 +26,7 @@ jobs:
 
       # The glob only matches top-level files, so examples/ is not checked.
       - name: Validate Schemas against their Metaschema
-        run: jsonschema metaschema --verbose --continue *.json
+        run: jsonschema metaschema --verbose --continue *.schema.json
 
   build:
     name: Build Schema
@@ -39,27 +39,60 @@ jobs:
       - name: Install JSON Schema CLI
         uses: sourcemeta/jsonschema@v17.3.3
 
-      # Inlines every schema referenced from ivms.json into a single document;
-      # fails if a reference to another schema file cannot be resolved.
+      # Inlines every schema referenced from ivms.schema.json into a single
+      # document; fails if a reference to another schema file cannot be resolved.
       - name: Bundle Schemas
         run: |
           resolve=()
-          for schema in *.json; do
+          for schema in *.schema.json; do
             resolve+=(--resolve "$schema")
           done
           mkdir -p build
-          jsonschema bundle ivms.json "${resolve[@]}" > build/ivms101.json
+          jsonschema bundle ivms.schema.json "${resolve[@]}" > build/ivms101.schema.json
 
       - name: Validate Bundle against its Metaschema
-        run: jsonschema metaschema --verbose build/ivms101.json
+        run: jsonschema metaschema --verbose build/ivms101.schema.json
 
       # Fails if any reference inside the bundle points at a missing definition.
       - name: Compile Bundle
-        run: jsonschema compile build/ivms101.json > /dev/null
+        run: jsonschema compile build/ivms101.schema.json > /dev/null
 
       - name: Upload Bundle
         uses: actions/upload-artifact@v7
         with:
           name: ivms101-schema
-          path: build/ivms101.json
+          path: build/ivms101.schema.json
           if-no-files-found: error
+
+  # Runs only for release tags: attaches the bundle built from the tag to a
+  # draft release, which a maintainer then reviews and publishes manually.
+  release:
+    name: Draft Release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Download Bundle
+        uses: actions/download-artifact@v8
+        with:
+          name: ivms101-schema
+          path: build
+
+      - name: Name Bundle for Release
+        run: mv build/ivms101.schema.json "build/ivms101-${TAG}.schema.json"
+
+      # Re-runs replace the asset on the existing release instead of failing.
+      - name: Create Draft Release
+        run: |
+          asset="build/ivms101-${TAG}.schema.json"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$asset" --clobber
+          else
+            gh release create "$TAG" "$asset" --draft --verify-tag --title "$TAG" --generate-notes
+          fi
